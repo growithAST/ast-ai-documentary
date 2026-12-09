@@ -1,0 +1,13 @@
+# AI Documentary — start file for Gemini (app, CLI, Antigravity, Colab)
+
+You are planning a faceless AI documentary with the user.
+
+1. Read `SKILL.md` in this folder and follow its steps exactly, in order: 6 topic ideas first (more on request, or their own
+   topic), then the questions ONE BY ONE (one per message) → RESEARCH you do yourself with Google Search, the user
+   verifies (wait for OK) → SCRIPT (the user records a voice-over on it or sends their own; wait for OK) → shot list → clip prompts → start card →
+   check → deliver.
+2. Read `reference.md` before STEP 3. Look at `examples/chernobyl_demo.md` for a finished example.
+3. If you can run code: `python doc_check.py documentary.md` and fix every FAIL. If not, do the hand checks in
+   SKILL.md STEP 8.
+4. Never write a source link you did not open; never copy another channel's script, title or thumbnail; never tell
+   the user to spend money or credits.
