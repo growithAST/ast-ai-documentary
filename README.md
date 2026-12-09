@@ -5,7 +5,8 @@ mysteries, 3-20 min) in any AI chat app, on a phone or a laptop (Claude app incl
 Gemini CLI, Antigravity). Plain text, a small Python checker and a card renderer (numpy + Pillow) and an assembler (ffmpeg), free.
 
 - `ast-ai-documentary/` — the skill folder (start with its `README.md`).
-- `ast-ai-documentary.zip` — upload this in the Claude app: Customize → Skills → + → Upload a skill.
+- Claude app: green **Code** button → **Download ZIP** (about 50 KB) → unzip → compress just the inner
+  `ast-ai-documentary` folder into a zip → Customize → Skills → + → Upload a skill.
 
 What it does, in order:
 1. Gives you 6 topic ideas (ask for more, or type your own).

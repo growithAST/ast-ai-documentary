@@ -30,8 +30,10 @@ voice) and cut it in any editor. The skill never spends money or credits.
 
 ### Claude app (web, desktop, phone) — free plan too
 1. Settings → Capabilities → turn on **Code execution and file creation**.
-2. Customize → Skills → **+** → Upload a skill → choose `ast-ai-documentary.zip`.
-3. New chat: *"AI documentary banao"* or *"Make a documentary about Chernobyl"*.
+2. On GitHub: **Code → Download ZIP**, unzip it, and compress the inner `ast-ai-documentary` folder into a zip
+   (phone: Files app → long-press the folder → Compress).
+3. Customize → Skills → **+** → Upload a skill → choose that zip.
+4. New chat: *"AI documentary banao"* or *"Make a documentary about Chernobyl"*.
 
 ### Claude Code (laptop)
 Copy the folder to `~/.claude/skills/ast-ai-documentary/` and ask for a documentary.
