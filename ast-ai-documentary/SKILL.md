@@ -1,6 +1,6 @@
 ---
 name: ast-ai-documentary
-description: Plans and builds a faceless AI documentary for YouTube (history, sea, space, mystery, disasters, 3-20 min) in a phone or laptop chat app (Claude or Gemini, free plans too) or a coding agent. Gives topic ideas, asks the start questions one by one, researches with web search (the user verifies), writes the narration with a proven formula (exact-moment cold open, flipped question, counter backbone, callback, myth vs truth, asks inside the story), then makes the shot list, two prompts per AI clip, the AI-disclosure start card, checks it with doc_check.py, renders the maps, diagrams, number and text cards itself (make_cards.py), and on a yes can queue the clips in the user's own Google Flow. Use for "AI documentary", "documentary video banao", "history documentary", "poori kahani video", "/ast-ai-documentary", or any faceless narrated documentary made from AI clips.
+description: Plans and builds a faceless AI documentary for YouTube (history, sea, space, mystery, disasters, 3-20 min) in a phone or laptop chat app (Claude or Gemini, free plans too) or a coding agent. Gives topic ideas, asks the start questions one by one, researches with web search (the user verifies), writes the narration with a proven formula (exact-moment cold open, flipped question, counter backbone, callback, myth vs truth, asks inside the story), then makes the shot list, two prompts per AI clip, the AI-disclosure start card, checks it with doc_check.py, renders the maps and cards itself (make_cards.py), can queue the clips in the user's own Google Flow on a yes, and joins everything with voice and music into the final video (assemble.py). Use for "AI documentary", "documentary video banao", "history documentary", "poori kahani video", "/ast-ai-documentary", or any faceless narrated documentary made from AI clips.
 ---
 
 # AI Documentary (by Grow With AST)
@@ -12,15 +12,16 @@ friendly.
 
 Files: `reference.md` (the formula, the file format, shot and motion words, card kinds: read it before STEP 3),
 `doc_check.py` (the checker, plain Python, nothing to install), `make_cards.py` (renders the non-AI shots: maps,
-diagrams, number cards, text cards; numpy + Pillow), `examples/chernobyl_demo.md` (a finished 3-minute example that
+diagrams, number cards, text cards; numpy + Pillow), `assemble.py` (joins clips, voice, music and start card into the
+finished video; needs ffmpeg), `examples/chernobyl_demo.md` (a finished 3-minute example that
 passes the checker).
 
 **What this skill does and does not do.** It writes everything (research, narration, shot list, clip prompts)
 and makes every non-AI shot itself: maps, diagrams, number cards and text cards come out of `make_cards.py` as video
 files in the same dark look (STEP 9). The AI clips are made in the user's own AI video tool, inside the quota they
 already have (never tell them to buy credits). In a coding agent with a browser it can queue them in Google Flow
-for the user (STEP 10), only after showing the credit cost and getting a yes. It does not record the voice or cut
-the final edit. Never promise how many free clips a tool gives.
+for the user (STEP 10), only after showing the credit cost and getting a yes. It does not record the voice; it does cut the
+final edit (STEP 11, `assemble.py`). Never promise how many free clips a tool gives.
 
 ---
 
@@ -169,12 +170,35 @@ If the user wants you to make the clips (for example "Google Flow mein bana do")
    Tell the user which shots need a fix (a face that looks real, fake letters, a wrong object). Tool audio is
    muted in the edit.
 
-## STEP 11 — deliver
+## STEP 11 — the edit: one finished video (you make it)
 
-Give the user `documentary.md` (or paste it) and the `clips/` folder, then in 4 short lines: AI clips (made in STEP
-10, or: make the START pictures and turn each into a clip with its MOTION prompt) → the cards from STEP 9 are ready
-→ record the voice → put `shot_01 ... shot_NN` in order on the timeline in any editor, mute the clips' own audio, add
-the voice, music bed and sound effects from the shot list, and the start card first.
+When the clips and the voice-over are there, join everything yourself. Never hand the user a timeline to build.
+1. **Time the shot list to the real voice.** The `time` column must be when each line is really said. If you can
+   run whisper (whisper.cpp, faster-whisper or openai-whisper, word timestamps), transcribe the voice and set every
+   row's time to its first word; else ask the user to tell you the times of the lines (a phone player shows them).
+   Re-check a part whisper skipped by transcribing just that stretch. Fix on-screen text that differs from what
+   the voice says (the voice wins). Re-render the cards whose slot length changed (`make_cards.py --only`).
+2. **Music.** Ask which music they may use (their own library, YouTube Audio Library, any free-for-YouTube
+   track; never a film or chart song). Write the `## MUSIC` plan (`reference.md` section 7) from the shot list's
+   music column: one bed per part, a change at a part turn, `-` for a planned silence before a hard line.
+   No music at all is fine too.
+3. **Join:**
+   ```
+   python assemble.py documentary.md --voice audio/voice.mp3 --out final.mp4
+   ```
+   It puts every `clips/shot_NN.mp4` on its slot (a clip a little shorter than its slot is slowed, up to 1.5x),
+   1920x1080 30 fps, the clips' own sound muted, the voice levelled, the music levelled, cross-faded and ducked
+   under the voice, the start card over the first 3 seconds, a fade in and out. Needs ffmpeg (Colab has it;
+   elsewhere `pip install imageio-ffmpeg`). `--size 1280x720` for a phone or a slow laptop.
+4. **Check before you hand it over:** length, loudness (about -15 to -14 LUFS, peak under -1 dB), music audible
+   in the pauses but under the voice, and 12-15 frames spread over the video (start card, cards, end screen).
+   Tell the user which clips were slowed and anything that looks wrong (a face that looks real, fake letters).
+
+## STEP 12 — deliver
+
+Give the user `final.mp4`, `documentary.md` and the `clips/` folder. On YouTube they tick "altered or synthetic
+content" when uploading, add the end-screen video in the empty slot of the last card, and the AI disclosure
+stays in the first seconds.
 
 ## Never
 

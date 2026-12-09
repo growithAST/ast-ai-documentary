@@ -17,6 +17,8 @@ one (length, language, voice, video tool, clip length, look), then gives you:
    (pure Python: numpy + Pillow, ffmpeg if you have it), in the same dark look, each exactly as long as its slot.
 7. **Clips in Google Flow (laptop + Claude Code with Chrome, optional):** the AI can queue every clip in your own
    Flow account after showing you the credit cost, then files each clip under its shot number.
+8. **The finished video:** `assemble.py` times every shot to your voice-over and joins clips, cards, voice, a music
+   bed that ducks under the voice and the start card into one 1080p MP4 (ffmpeg; Colab has it).
 
 `doc_check.py` checks it all (length, cold open, ask positions, shot count, prompts, start card). Plain Python,
 nothing to install. Example: `examples/chernobyl_demo.md` (3 min, passes).

@@ -12,5 +12,7 @@ You are planning a faceless AI documentary with the user.
 4. After the check, write a `## CARDS` line for every map / diagram / number card / text card shot and run
    `python make_cards.py documentary.md --out clips` (numpy + Pillow; in Colab first
    `!apt-get -qq install fonts-noto-core` if it asks for a Hindi font). It renders those shots as video files.
-5. Never write a source link you did not open; never copy another channel's script, title or thumbnail; never tell
+5. When the voice-over and the clips are there, time the shot list to the voice, add a `## MUSIC` plan and run
+   `python assemble.py documentary.md --voice <voice file> --out final.mp4` (SKILL.md STEP 11). Colab has ffmpeg.
+6. Never write a source link you did not open; never copy another channel's script, title or thumbnail; never tell
    the user to spend money or credits.

@@ -125,3 +125,20 @@ are sure of or looked up. Example (Bhopal, `examples` folder style):
 40: boxes | n=5 | mark=x | title=5 में से 0
 41: count | a=3,787 | a_label=सरकारी आँकड़ा | b=25,000 तक | b_label=अनुमान
 ```
+
+## 7. Music plan (`## MUSIC`, used by `assemble.py`)
+
+One line per change: `<time> = <file> | from=<s into the track> | gain=<dB>`, or `<time> = -` for silence until the
+next line. Paths are relative to `documentary.md`. Each bed is levelled to the same loudness (`--music-db`, default
+-27), cross-faded over 1 s into the next, ducked under the voice and faded out over the last 3 s.
+```
+## MUSIC
+0:00 = music/dark_build.mp3
+1:26 = music/low_drone.wav | gain=2
+2:02 = -
+2:04 = music/hero_theme.mp3 | from=12
+3:08 = music/sad_end.mp3
+```
+Pick from the shot list's music column: dark build for the cold open and the counter, a drone under the hard
+facts, a warm theme for the hero / callback, a short silence before the line that should hit, a soft end theme.
+Only music the user may use on YouTube.
