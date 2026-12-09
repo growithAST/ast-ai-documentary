@@ -95,6 +95,12 @@ Chernobyl ka reactor 40 second mein phata. Lekin chuppi ne 36 ghante tak logon k
 | 21 | 2:40 | 2016, steel ka dhaancha | AI clip | orbit left around a giant arch at dusk, lights blink | 2016 · 108 m | metal creak | rising |
 | 22 | 2:48 | reactor 40 second mein phata | AI clip | slow pull back from the arch, sun sets | | wind | ending swell |
 
+## CARDS
+3: count | from=40 | a=0 sec | a_label=Reactor 4
+5: map | places=Chernobyl plant:51.389,30.099!;Pripyat:51.405,30.057* | line=Chernobyl plant,Pripyat | zoom=out | caption=3 km
+12: words | items=Operator?;Design?;System? | hot=3
+17: map | places=Chernobyl:51.389,30.099!;Sweden (Forsmark):60.403,18.166* | line=Chernobyl,Sweden (Forsmark) | stop=Sweden (Forsmark) | caption=28 April
+
 ## PROMPTS
 ### Clip 1
 START: Soviet nuclear power plant at night in 1986, four reactor blocks with a tall striped chimney, steam rising, sodium street lights, empty road in front, cinematic documentary still, photorealistic, dramatic chiaroscuro lighting, teal and orange grade, deep blues and warm gold, heavy vignette, volumetric light, 16:9, no text, no logos, no real person's face

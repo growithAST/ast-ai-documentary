@@ -131,6 +131,16 @@ def main(argv):
     if texty:
         warns.append("On-screen text longer than 4 words in shots %s." % ", ".join(texty[:8]))
 
+    # ---------- cards ----------
+    card_ids = set(re.findall(r"^\s*(\d+)\s*:\s*[a-z]+", "\n".join(sec.get("CARDS", [])), re.M))
+    other = [r[0] for r in rows if not r[3].lower().startswith("ai clip")]
+    no_card = [i for i in other if i not in card_ids]
+    if other and no_card:
+        warns.append("CARDS: no '## CARDS' line for non-AI shots %s (make_cards.py renders them)."
+                     % ", ".join(no_card[:12]))
+    elif other:
+        oks.append("CARDS: all %d non-AI shots have a card line." % len(other))
+
     # ---------- prompts ----------
     blocks = {}
     cur = None

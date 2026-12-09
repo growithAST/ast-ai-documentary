@@ -13,6 +13,10 @@ one (length, language, voice, video tool, clip length, look), then gives you:
 4. **Two prompts per clip:** a start-frame picture prompt (make it free in Gemini / ChatGPT) and a motion prompt
    (turn the picture into a clip in your AI video tool). One style line in every prompt, so all clips match.
 5. **Start card:** the one-line AI disclosure for the first 2 seconds.
+6. **Ready cards:** every map, diagram, number card and text card rendered as a video file by `make_cards.py`
+   (pure Python: numpy + Pillow, ffmpeg if you have it), in the same dark look, each exactly as long as its slot.
+7. **Clips in Google Flow (laptop + Claude Code with Chrome, optional):** the AI can queue every clip in your own
+   Flow account after showing you the credit cost, then files each clip under its shot number.
 
 `doc_check.py` checks it all (length, cold open, ask positions, shot count, prompts, start card). Plain Python,
 nothing to install. Example: `examples/chernobyl_demo.md` (3 min, passes).

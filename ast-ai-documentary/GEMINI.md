@@ -9,5 +9,8 @@ You are planning a faceless AI documentary with the user.
 2. Read `reference.md` before STEP 3. Look at `examples/chernobyl_demo.md` for a finished example.
 3. If you can run code: `python doc_check.py documentary.md` and fix every FAIL. If not, do the hand checks in
    SKILL.md STEP 8.
-4. Never write a source link you did not open; never copy another channel's script, title or thumbnail; never tell
+4. After the check, write a `## CARDS` line for every map / diagram / number card / text card shot and run
+   `python make_cards.py documentary.md --out clips` (numpy + Pillow; in Colab first
+   `!apt-get -qq install fonts-noto-core` if it asks for a Hindi font). It renders those shots as video files.
+5. Never write a source link you did not open; never copy another channel's script, title or thumbnail; never tell
    the user to spend money or credits.

@@ -1,6 +1,6 @@
 ---
 name: ast-ai-documentary
-description: Plans a faceless AI documentary for YouTube (history, sea, space, mystery, disasters, "poori kahani" videos, 3-20 min) in a phone or laptop chat app (Claude or Gemini, free plans too) or a coding agent. Gives topic ideas first (more on request, or the user's own topic), asks the start questions one by one, does the research itself with web search and asks the user to verify the facts, writes the narration with a proven documentary formula (exact-moment cold open, flipped question, counter backbone, callback, myth vs truth, asks inside the story, quotable last line), lets the user record a voice-over on it or bring their own script, then makes the shot list, two prompts per AI video clip (start-frame image + motion) and the AI-disclosure start card, and checks it all with doc_check.py. The user makes the clips in their own AI video tool. Use for "AI documentary", "documentary video banao", "history documentary", "mystery documentary", "poori kahani video", "/ast-ai-documentary", or any faceless narrated documentary made from AI video clips.
+description: Plans and builds a faceless AI documentary for YouTube (history, sea, space, mystery, disasters, 3-20 min) in a phone or laptop chat app (Claude or Gemini, free plans too) or a coding agent. Gives topic ideas, asks the start questions one by one, researches with web search (the user verifies), writes the narration with a proven formula (exact-moment cold open, flipped question, counter backbone, callback, myth vs truth, asks inside the story), then makes the shot list, two prompts per AI clip, the AI-disclosure start card, checks it with doc_check.py, renders the maps, diagrams, number and text cards itself (make_cards.py), and on a yes can queue the clips in the user's own Google Flow. Use for "AI documentary", "documentary video banao", "history documentary", "poori kahani video", "/ast-ai-documentary", or any faceless narrated documentary made from AI clips.
 ---
 
 # AI Documentary (by Grow With AST)
@@ -10,14 +10,17 @@ RESEARCH and after SCRIPT before going on.** You do the work: you suggest the to
 you write the script. The user picks, checks and says OK. Talk in the user's language (Hinglish / Hindi / English ...), short and
 friendly.
 
-Files: `reference.md` (the formula, the file format, shot and motion words: read it before STEP 3),
-`doc_check.py` (the checker, plain Python, nothing to install), `examples/chernobyl_demo.md` (a finished 3-minute
-example that passes the checker).
+Files: `reference.md` (the formula, the file format, shot and motion words, card kinds: read it before STEP 3),
+`doc_check.py` (the checker, plain Python, nothing to install), `make_cards.py` (renders the non-AI shots: maps,
+diagrams, number cards, text cards; numpy + Pillow), `examples/chernobyl_demo.md` (a finished 3-minute example that
+passes the checker).
 
-**What this skill does and does not do.** It writes everything: research, narration, shot list, clip prompts and
-the upload pack. It does **not** make the clips, the voice or the edit. The user makes the clips in their own AI
-video tool, inside that tool's free quota (never tell them to buy credits), records or generates the voice, and cuts
-it all in any editor (CapCut, VN, DaVinci, Premiere ...). Never promise how many free clips a tool gives.
+**What this skill does and does not do.** It writes everything (research, narration, shot list, clip prompts)
+and makes every non-AI shot itself: maps, diagrams, number cards and text cards come out of `make_cards.py` as video
+files in the same dark look (STEP 9). The AI clips are made in the user's own AI video tool, inside the quota they
+already have (never tell them to buy credits). In a coding agent with a browser it can queue them in Google Flow
+for the user (STEP 10), only after showing the credit cost and getting a yes. It does not record the voice or cut
+the final edit. Never promise how many free clips a tool gives.
 
 ---
 
@@ -135,11 +138,43 @@ Save everything as one file `documentary.md` in the format of `reference.md` (se
 tags at ~30 %, ~45 %, near the end, last; one shot row per clip; START + MOTION for every AI clip; the style line in
 every START; the start card; every fact has a source and no URL you did not open.
 
-## STEP 9 — deliver
+## STEP 9 — the non-AI shots (maps, diagrams, number cards, text cards): you make them
 
-Give the user `documentary.md` (or paste it), then in 4 short lines: make the START pictures → turn each into a
-clip with its MOTION prompt → record the voice → put the clips in shot-list order in your editor, add the music bed
-and sound effects from the shot list, and the start card first.
+Never leave these to the user. For every shot row whose type is `map`, `globe`, `diagram`, `number card` or
+`text card`, write one `## CARDS` line (kinds and keys in `reference.md` section 6), then render them:
+```
+python make_cards.py documentary.md --out clips
+python make_cards.py --sheet clips          # contact sheet of every shot_NN.mp4, to look at
+```
+Each card becomes `clips/shot_NN.mp4`, 1280x720, 30 fps, exactly as long as its slot in the shot list (from the
+`time` column). Look at frames from the start, middle and end of every card before you hand them over (overlapping
+text, a label on top of an arrow, Hindi vowel signs in the wrong place). Fix the CARDS line or the code and render
+again with `--only N`. Maps are schematic (dots at real coordinates, no map tiles) and say "नक्शा सांकेतिक"; use
+coordinates you are sure of or that you looked up. Without ffmpeg / OpenCV the script writes PNG frames instead;
+without a Devanagari font it says how to get one (Colab: `!apt-get -qq install fonts-noto-core`).
+
+## STEP 10 — the AI clips (optional: only in a coding agent with a browser, only on the user's yes)
+
+If the user wants you to make the clips (for example "Google Flow mein bana do"):
+1. Open the tool in the user's browser (Claude in Chrome), signed in as the user. Never sign in for them.
+2. Set 16:9, the clip length from question 6, the lowest resolution that is fine for them. Read the credit price per
+   clip and the balance, tell the user `clips x price = total` and what is left, and wait for their yes. If the
+   balance is short, say so and stop; never buy credits.
+3. Make clip 1 first and look at it. Then queue the rest, one prompt per AI clip: the START text + `Camera and
+   motion:` + the MOTION text in one prompt (text-to-video), so no image step is needed.
+4. Download them. If the browser blocks many downloads at once, ask the user to allow it or to download the
+   project as one zip.
+5. Unzip into a fresh folder, match each file to its shot by the tool's title and prompt, copy to
+   `clips/shot_NN.mp4`, check size and length, and run `make_cards.py --sheet clips` to look at every shot.
+   Tell the user which shots need a fix (a face that looks real, fake letters, a wrong object). Tool audio is
+   muted in the edit.
+
+## STEP 11 — deliver
+
+Give the user `documentary.md` (or paste it) and the `clips/` folder, then in 4 short lines: AI clips (made in STEP
+10, or: make the START pictures and turn each into a clip with its MOTION prompt) → the cards from STEP 9 are ready
+→ record the voice → put `shot_01 ... shot_NN` in order on the timeline in any editor, mute the clips' own audio, add
+the voice, music bed and sound effects from the shot list, and the start card first.
 
 ## Never
 

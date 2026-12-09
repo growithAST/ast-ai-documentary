@@ -54,6 +54,10 @@ COMPARISONS: ...
 | 1 | 0:00 | first words of the line ... | AI clip | slow push in, sub lights sweep | 1912 | sonar ping | low suspense |
 | 2 | 0:08 | ... | map | zoom to North Atlantic | | wind | |
 
+## CARDS
+4: map | places=<name>:<lat>,<lon>*;<name>:<lat>,<lon>! | zoom=out | caption=<max 4 words>
+8: boxes | n=5 | title=<max 4 words>
+
 ## PROMPTS
 ### Clip 1
 START: <scene>, <style line of the look>
@@ -63,7 +67,8 @@ MOTION: <one camera move> + <one thing that moves>, <clip length> seconds, ...
 
 - `type` is one of: `AI clip`, `map`, `globe`, `diagram`, `number card`, `text card`, `archive` (a real
   public-domain photo or document; note its credit).
-- Clip numbers in PROMPTS match the `#` of the AI clip rows. With "pictures only" (question 5 = 5) write
+- Clip numbers in PROMPTS match the `#` of the AI clip rows. CARDS numbers match the `#` of every other row
+  (map, globe, diagram, number card, text card): one line each, rendered by `make_cards.py` (section 6). With "pictures only" (question 5 = 5) write
   `MOTION: editor: slow push in` (the move the user makes in the editor) instead of a video prompt.
 
 ## 3. Clip prompts
@@ -91,3 +96,32 @@ The first 2 s of the video, one line: AI-made scenes, true events (the `START CA
 A famous name + one question. Good kinds: sea and ocean mysteries, disasters (ships, planes, mines), lost cities,
 space firsts, great engineering (dams, bridges, canals), wars told minute by minute, strange "why is it still
 there?" places. Check that the facts exist in reliable sources before writing.
+
+## 6. Cards (`## CARDS`, rendered by `make_cards.py`)
+
+One line per non-AI shot: `<shot #>: <kind> | key=value | key=value`. Every card is 1280x720, 30 fps, dark blue
+(#0B1626) with vignette and grain, white / gold (#E8B04B) / red (#D7263D) text, and lasts exactly as long as its
+slot in the shot list (`dur=<s>` overrides; the last shot defaults to 4 s). On-screen words stay short (max 4).
+Any kind takes `caption=` (gold words top-left).
+
+| kind | what it shows | keys |
+|---|---|---|
+| `words` | 1-5 short lines appearing one by one | `items=a;b;c`, `hot=3` (gold line numbers), `size=` |
+| `type` | a quote typed letter by letter | `text="..."`, `sub=` (grey line under it) |
+| `boxes` | a row of boxes = a counter (the 5 safeguards, 7 warnings ...) | `n=5`, `title=`, `mark=none` (boxes pop in) / `x` (red X on each) / `tick`, `labels=1;2;3` |
+| `count` | a number counting up, then a second number | `a=3,787`, `from=0` (start value; `from=40` with `a=0 sec` counts down), `a_label=`, `b=25,000 तक`, `b_label=` (b is optional) |
+| `shrink` | a big number shrinks away, a small one takes its place | `a=$470 मिलियन`, `b=$550`, `b_sub=` |
+| `fill` | a truck outline filling with grey gas (how big is X tonnes) | `label=` |
+| `layers` | air on top, a heavy gas / water band sinking to the ground | `top=हवा`, `bottom=गैस`, `label=2x भारी` |
+| `map` | schematic map: city lights, red hazard dot, rail line, spreading plume | `places=Name:lat,lon*` (`*` city lights, `!` red hazard, `.` dot; a name starting with `_` hides its label), `zoom=in/out/none`, `line=A,B,C`, `stop=A,C` (turn red one by one), `plume=SE` (N, NE ... NW), `span=` (degrees shown), `city_r=`, `lights=`, `note=off` |
+| `end` | end screen over the last clip, blurred, with an empty slot for YouTube's end-screen video | `text=`, `sub=`, `bg=clips/shot_48.mp4`, `slots=off`, `dur=6` |
+
+Maps are schematic (no map tiles, so no licence problem) and carry a small "नक्शा सांकेतिक". Use coordinates you
+are sure of or looked up. Example (Bhopal, `examples` folder style):
+```
+4: map | places=भोपाल:23.260,77.413*;फ़ैक्ट्री:23.279,77.410! | zoom=out | caption=5 लाख+
+25: map | places=भोपाल:23.260,77.413*;फ़ैक्ट्री:23.279,77.410! | plume=SE
+33: map | places=इटारसी:22.614,77.762*;भोपाल:23.260,77.413*;विदिशा:23.525,77.808* | line=इटारसी,भोपाल,विदिशा | stop=इटारसी,विदिशा | city_r=0.035 | lights=350
+40: boxes | n=5 | mark=x | title=5 में से 0
+41: count | a=3,787 | a_label=सरकारी आँकड़ा | b=25,000 तक | b_label=अनुमान
+```
